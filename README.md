@@ -4,9 +4,9 @@
 
 **F1 класса good составил 0,853 на эталоне и 0,556 в изменённом потоке.** Prometheus зафиксировал нарушение порога 0,70. Наибольшее изменение качества связано с долей классов.
 
-[Видеодемонстрация с русскими субтитрами](reports/demo.mp4) · [Интерактивный отчёт](reports/index.html) · [Отчёт Evidently](reports/evidently.html) · [Снимок Prometheus](reports/prometheus.json)
+[Видео с русской озвучкой и субтитрами, 49 с](reports/demo.mp4) · [Интерактивный отчёт](reports/index.html) · [Отчёт Evidently](reports/evidently.html) · [Снимок Prometheus](reports/prometheus.json)
 
-Для просмотра HTML достаточно скачать репозиторий и открыть `reports/index.html` в браузере. Стрелки вправо и влево переключают разделы. GitHub показывает исходный код HTML. Видеофайл можно скачать по кнопке **Download raw file**.
+Для просмотра HTML достаточно скачать репозиторий и открыть `reports/index.html` в браузере. Стрелки вправо и влево переключают разделы. GitHub показывает исходный код HTML. Видеофайл можно скачать по кнопке **Download raw file**. Для озвучки использован синтетический голос Aidar из [Silero TTS](https://github.com/snakers4/silero-models). Также доступна [версия без звука](reports/demo-silent.mp4).
 
 ![Проверка порога F1 в Prometheus](reports/alert.png)
 
