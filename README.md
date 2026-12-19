@@ -4,9 +4,22 @@
 
 **F1 класса good составил 0,853 на эталоне и 0,556 в изменённом потоке.** Prometheus зафиксировал нарушение порога 0,70. Наибольшее изменение качества связано с долей классов.
 
-[Видео с русской озвучкой и субтитрами, 49 с](reports/demo.mp4) · [Интерактивный отчёт](reports/index.html) · [Отчёт Evidently](reports/evidently.html) · [Снимок Prometheus](reports/prometheus.json)
+**[Презентация со скриншотами (PDF, 8 слайдов)](reports/presentation.pdf)**
 
-Для просмотра HTML достаточно скачать репозиторий и открыть `reports/index.html` в браузере. Стрелки вправо и влево переключают разделы. GitHub показывает исходный код HTML. Видеофайл можно скачать по кнопке **Download raw file**. Для озвучки использован синтетический голос Aidar из [Silero TTS](https://github.com/snakers4/silero-models). Также доступна [версия без звука](reports/demo-silent.mp4).
+В презентации показаны подготовка данных, проверка сдвигов в Evidently, расчёт F1, сравнение ошибок по группам и срабатывание правила в Prometheus. Все пояснения приведены на слайдах.
+
+[Интерактивный отчёт](reports/index.html) · [Отчёт Evidently](reports/evidently.html) · [Снимок Prometheus](reports/prometheus.json)
+
+Для просмотра HTML скачайте репозиторий и откройте `reports/index.html` в браузере. Стрелки вправо и влево переключают разделы. GitHub показывает исходный код HTML.
+
+<details>
+<summary>Дополнительные видеоматериалы</summary>
+
+[Видео с русской озвучкой и субтитрами, 49 с](reports/demo.mp4) · [Версия без звука](reports/demo-silent.mp4)
+
+Видеофайлы можно скачать по кнопке **Download raw file**. Для озвучки использован синтетический голос Aidar из [Silero TTS](https://github.com/snakers4/silero-models).
+
+</details>
 
 ![Проверка порога F1 в Prometheus](reports/alert.png)
 
