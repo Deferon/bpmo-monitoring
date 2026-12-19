@@ -1,0 +1,10 @@
+evidently==0.4.40
+pandas==2.1.4
+numpy==1.26.4
+scikit-learn==1.4.2
+catboost==1.2.8
+prometheus-client==0.21.1
+scipy==1.11.4
+flask==3.0.3
+pydantic==2.10.6
+pytest==8.3.5

@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мониторинг кредитной модели</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d40;background:#f7f9fa;font-family:"Segoe UI",Arial,sans-serif;
+ font-size:clamp(16px,1.52vw,22px);font-variant-numeric:tabular-nums}
+header{background:#102e40;color:white}main,.shell{width:min(92%,1240px);margin:auto}
+.top{display:flex;align-items:baseline;gap:22px;padding:24px 0 17px;flex-wrap:wrap}
+b{font-weight:650}header b{font-size:1.13em;letter-spacing:-.3px}header span{font-size:.77em;color:#a6e5d7}
+nav{display:flex;gap:clamp(14px,3vw,48px);overflow:auto;font-weight:600;font-size:.88em}
+a{color:#11665f;text-underline-offset:.2em}nav a{text-decoration:none;white-space:nowrap;color:#c3d6e0;
+ border-bottom:4px solid transparent;padding:8px 0 14px}nav a.on,nav a:hover{color:white;border-color:#66d5ba}
+h1{font-size:clamp(28px,3.2vw,48px);letter-spacing:-.035em;margin:28px 0 8px;line-height:1.18}
+p{margin:0 0 22px;line-height:1.47;color:#385364}
+.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;text-align:right;background:white}
+td,th{padding:13px 15px;border-bottom:1px solid #d6e1e4}
+th{font-size:.81em;background:#e6edf1;color:#385364;font-weight:600}
+td:first-child,th:first-child{text-align:left}td:first-child{font-weight:550}
+.focus{background:#dbf4eb;color:#094b41}
+aside{font-size:1em;font-weight:500;line-height:1.5;margin:22px 0 12px;border-left:4px solid #168172;padding:2px 0 2px 17px}
+.scale{width:min(17vw,235px);display:inline-block;margin-right:15px;background:#dce7ea;height:.68em}
+.scale span{display:block;background:#188478;height:100%}strong{font-weight:650}
+footer{display:flex;justify-content:space-between;font-size:.72em;gap:15px;color:#516875;
+ border-top:1px solid #cad7da;margin:24px 0 0;padding:14px 0 18px}
+code{font-size:.9em}pre{padding:18px 22px;background:#173649;color:#e3faf7;white-space:pre-wrap;
+ line-height:1.55;font: .9em/1.5 Consolas, monospace;overflow-wrap:anywhere}
+@media(max-width:720px){.top{gap:4px;padding-top:14px}header span{width:100%}
+td,th{padding:10px}.scale{display:none}footer{display:block}}
+@media print{section[hidden]{display:block!important}section{break-before:page}nav,footer{display:none}}
+</style><header><div class="shell"><div class="top"><b>Мониторинг кредитной модели</b><span>Домашнее задание № 4</span></div>
+<nav><a href="#quality">Качество</a><a href="#drift">Дрифт</a><a href="#fairness">Сравнение групп</a><a href="#alert">Оповещения</a></nav></div></header><main><section id="quality"><h1>Как меняется качество CatBoost</h1><p>Модель обучена на 500 заявках. Класс good обозначает низкий кредитный риск по разметке UCI.</p><div class="scroll"><table><thead><tr><th>Выборка</th><th>Заявки</th><th>Доля good</th><th>Возраст, лет</th><th>F1 класса good</th></tr></thead><tbody><tr><td>Эталон</td><td>200</td><td>70,0 %</td><td>35,8</td><td><div class="scale"><span style="width:85.342%"></span></div><strong>0,853</strong></td></tr><tr><td>Исходный поток</td><td>300</td><td>70,0 %</td><td>36,2</td><td><div class="scale"><span style="width:84.368%"></span></div><strong>0,844</strong></td></tr><tr><td>После смены долей</td><td>135</td><td>33,3 %</td><td>36,0</td><td><div class="scale"><span style="width:56.164%"></span></div><strong>0,562</strong></td></tr><tr class="focus"><td>После сдвига возраста</td><td>135</td><td>33,3 %</td><td>41,0</td><td><div class="scale"><span style="width:55.629%"></span></div><strong>0,556</strong></td></tr></tbody></table></div><aside>При изменении доли классов F1 снижается на 0,282. Прибавка пяти лет тем же людям даёт ещё 0,005 снижения.</aside></section><section id="drift"><h1>Evidently обнаружил два сдвига</h1><p>Проверка сравнивает независимые выборки. Уровень значимости каждого теста равен 0,05.</p><div class="scroll"><table><thead><tr><th>Показатель</th><th>Эталон</th><th>Сейчас</th><th>Тест</th><th>p-value</th><th>Сдвиг</th></tr></thead><tbody><tr><td>Возраст</td><td>35,75</td><td>40,99</td><td>Колмогоров–Смирнов</td><td>7.25e-05</td><td>Есть</td></tr><tr><td>Доля good</td><td>70,0 %</td><td>33,3 %</td><td>Z-тест двух долей</td><td>3.60e-11</td><td>Есть</td></tr></tbody></table></div><aside>Полнота остаётся высокой (93,3 %), но точность положительных прогнозов падает с 78,4 % до 39,6 %. Из 106 прогнозов good ошибочны 64.</aside></section><section id="fairness"><h1>Полнота различается между группами</h1><p>Пол и исходный код семейного положения исключены из признаков. Сравнение относится к текущему окну.</p><div class="scroll"><table><thead><tr><th>Группа</th><th>Всего</th><th>Найдено good</th><th>Прогноз good</th><th>TPR</th><th>FPR</th><th>F1</th></tr></thead><tbody><tr><td>Женщины</td><td>51</td><td>15 из 15</td><td>78,4 %</td><td>100,0 %</td><td>69,4 %</td><td>0,545</td></tr><tr><td>Мужчины</td><td>84</td><td>27 из 30</td><td>78,6 %</td><td>90,0 %</td><td>72,2 %</td><td>0,562</td></tr><tr class="focus"><td>Разрыв</td><td>—</td><td>—</td><td>0,14 п. п.</td><td>10,00 п. п.</td><td>2,78 п. п.</td><td>—</td></tr></tbody></table></div><aside>Доля прогнозов good почти одинакова. В одной группе модель нашла 15 из 15 положительных случаев, в другой пропустила три из 30. Для вывода о систематическом различии нужна более крупная выборка.</aside></section><section id="alert"><h1>Контроль F1 в Prometheus</h1><p>Prometheus зафиксировал нарушение 2026-12-19 13:33:52 UTC.</p><div class="scroll"><table><thead><tr><th>Правило</th><th>Условие</th><th>Выдержка</th><th>Значение</th><th>Статус</th></tr></thead><tbody><tr class="focus"><td>CreditF1Low</td><td>F1 < 0,70</td><td>15 с</td><td>0,556</td><td>FIRING</td></tr></tbody></table></div><pre>credit_f1{window="reference"}   0.8534201954397395
+credit_f1{window="current"}     0.5562913907284768</pre><aside>Сначала стоит проверить разметку и состав потока. Если сдвиг устойчив, нужно заново оценить порог классификации на свежих данных и повторить сравнение по группам.</aside></section><footer><span>H. Hofmann, <a href="https://doi.org/10.24432/C5NC77">Statlog (German Credit Data)</a>, UCI, 1994. Учебная симуляция.</span><span>Переключение разделов клавишами ← и →</span></footer></main>
+<script>
+const links=[...document.querySelectorAll('nav a')], sections=[...document.querySelectorAll('section')];
+function show(){let pos=Math.max(0,links.findIndex(a=>a.hash===location.hash));
+sections.forEach((s,i)=>{s.hidden=i!==pos;links[i].classList.toggle('on',i===pos)});
+window.scrollTo(0,0)}
+window.addEventListener('hashchange',show);show();
+window.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+const i=links.findIndex(a=>a.classList.contains('on'));links[(i+(e.key==='ArrowRight'?1:-1)+links.length)%links.length].click()})
+</script></html>

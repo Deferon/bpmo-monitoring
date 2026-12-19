@@ -1,0 +1,18 @@
+groups:
+  - name: credit_quality
+    rules:
+      - alert: CreditF1Low
+        expr: credit_f1{window="current"} < 0.70
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "F1 ниже 0,70 в текущем окне"
+          description: "F1 = {{ $value | printf \"%.3f\" }}. Проверить долю классов, возраст и качество разметки."
+      - alert: CreditExporterDown
+        expr: up{job="credit_monitor"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Экспортёр недоступен больше минуты"

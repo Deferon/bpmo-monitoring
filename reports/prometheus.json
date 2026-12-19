@@ -1,0 +1,23 @@
+{
+  "status": "success",
+  "data": {
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "CreditF1Low",
+          "instance": "monitor:8000",
+          "job": "credit_monitor",
+          "severity": "warning",
+          "window": "current"
+        },
+        "annotations": {
+          "description": "F1 = 0.556. Проверить долю классов, возраст и качество разметки.",
+          "summary": "F1 ниже 0,70 в текущем окне"
+        },
+        "state": "firing",
+        "activeAt": "2026-12-19T13:33:52.290655699Z",
+        "value": "5.562913907284768e-01"
+      }
+    ]
+  }
+}
